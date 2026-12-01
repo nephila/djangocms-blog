@@ -1085,9 +1085,7 @@ class ModelsTest(BaseTest):
         self.app_config_1.save()
         post.app_config = self.app_config_1
         self.assertTrue(re.match(r".*/\w[-\w]*/%s/$" % post.slug, post.get_absolute_url()))
-        self.assertTrue(
-            re.match(r".*{}/{}/$".format(post.categories.first().slug, post.slug), post.get_absolute_url())
-        )
+        self.assertTrue(re.match(rf".*{post.categories.first().slug}/{post.slug}/$", post.get_absolute_url()))
 
         # slug only
         self.app_config_1.app_data.config.url_patterns = "category"
@@ -1120,7 +1118,7 @@ class ModelsTest(BaseTest):
 
         self.assertTrue(
             re.match(
-                r".*{}/{}/$".format(quote(post.categories.first().slug), quote(post.slug)),
+                rf".*{quote(post.categories.first().slug)}/{quote(post.slug)}/$",
                 post.get_absolute_url(),
             )
         )
@@ -1456,7 +1454,7 @@ class KnockerTest(BaseTest):
             with smart_override(language):
                 posts[0].set_current_language(language)
                 knock_create = posts[0].as_knock(signal_type="post_save", created=True)
-                self.assertEqual(knock_create["title"], "new {}".format(posts[0]._meta.verbose_name))
+                self.assertEqual(knock_create["title"], f"new {posts[0]._meta.verbose_name}")
                 self.assertEqual(knock_create["message"], posts[0].title)
                 self.assertEqual(knock_create["language"], language)
 
@@ -1464,7 +1462,7 @@ class KnockerTest(BaseTest):
             with smart_override(language):
                 posts[0].set_current_language(language)
                 knock_create = posts[0].as_knock(signal_type="post_save", created=False)
-                self.assertEqual(knock_create["title"], "new {}".format(posts[0]._meta.verbose_name))
+                self.assertEqual(knock_create["title"], f"new {posts[0]._meta.verbose_name}")
                 self.assertEqual(knock_create["message"], posts[0].title)
                 self.assertEqual(knock_create["language"], language)
 

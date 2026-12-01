@@ -33,7 +33,7 @@ class BaseBlogView(AppConfigMixin, ViewUrlMixin):
 
     def get_view_url(self):
         if not self.view_url_name:
-            raise ImproperlyConfigured("Missing `view_url_name` attribute on {}".format(self.__class__.__name__))
+            raise ImproperlyConfigured(f"Missing `view_url_name` attribute on {self.__class__.__name__}")
 
         url = reverse(self.view_url_name, args=self.args, kwargs=self.kwargs, current_app=self.namespace)
         return self.request.build_absolute_uri(url)
