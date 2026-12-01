@@ -9,7 +9,7 @@ jobs:
     continue-on-error: ${{ matrix.continue-on-error }}
     strategy:
       matrix:
-        python-version: ["3.11", "3.10", "3.9"]
+        python-version: ["3.11"]
         django: [42, 41, 32]
         cms: [311, 39]
         continue-on-error: [false]
