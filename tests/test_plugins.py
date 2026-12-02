@@ -210,9 +210,9 @@ class PluginTest(BaseTest):
         for tag in Tag.objects.all():
             self.assertTrue(rendered.find(reverse("sample_app:posts-tagged", kwargs={"tag": tag.slug})) > -1)
             if tag.slug == "test-tag":
-                rf = r"\s+{}\s+<span>\(\s+{} articles".format(tag.name, 2)
+                rf = rf"\s+{tag.name}\s+<span>\(\s+2 articles"
             else:
-                rf = r"\s+{}\s+<span>\(\s+{} article".format(tag.name, 1)
+                rf = rf"\s+{tag.name}\s+<span>\(\s+1 article"
             rx = re.compile(rf)
             self.assertEqual(len(rx.findall(rendered)), 1)
 
