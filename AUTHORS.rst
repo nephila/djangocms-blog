@@ -54,6 +54,7 @@ Contributors
 * Stefan Wehrmeyer
 * Sylvain Fankhauser
 * Tadas Dailyda
+* descript-tom
 * W. Bomar
 * wfehr
 * Wiktor Matuszewski
