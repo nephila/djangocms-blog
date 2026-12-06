@@ -8,6 +8,7 @@ from django.conf import settings
 from django.contrib import admin, messages
 from django.contrib.admin.options import InlineModelAdmin
 from django.contrib.sites.models import Site
+from django.core.exceptions import PermissionDenied
 from django.db import models
 from django.db.models import signals
 from django.http import HttpResponseRedirect
@@ -317,7 +318,9 @@ class PostAdmin(PlaceholderAdminMixin, FrontendEditableAdminMixin, ModelAppHookC
         """
         language = get_language_from_request(request, check_path=True)
         try:
-            post = Post.objects.get(pk=int(pk))
+            post = self.get_queryset(request).get(pk=int(pk))
+            if not self.has_change_permission(request, post):
+                raise PermissionDenied
             post.publish = True
             post.save()
             return HttpResponseRedirect(post.get_absolute_url(language))
